@@ -21,9 +21,9 @@ router.post('/register', async (req, res) => {
   const passwordHash = await bcrypt.hash(password, 10);
   const id = uuidv4();
   const now = new Date().toISOString();
-  db.prepare('INSERT INTO users (id, name, email, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
-    .run(id, name, email, passwordHash, now);
-  return res.status(201).json({ id, name, email });
+  db.prepare('INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(id, name, email, passwordHash, 'colaborador', now);
+  return res.status(201).json({ id, name, email, role: 'colaborador' });
 });
 
 // Login
@@ -35,8 +35,13 @@ router.post('/login', async (req, res) => {
   if (!user) return res.status(404).json({ message: 'Usuário não registrado' });
   const ok = await bcrypt.compare(password, user.password_hash);
   if (!ok) return res.status(401).json({ message: 'Senha incorreta' });
-  const token = jwt.sign({ sub: user.id, name: user.name, email: user.email }, process.env.JWT_SECRET || 'dev-secret', { expiresIn: '1d' });
+  const token = jwt.sign({ sub: user.id, name: user.name, email: user.email, role: user.role || 'colaborador' }, process.env.JWT_SECRET || 'dev-secret', { expiresIn: '1d' });
   return res.json({ token });
+});
+
+// Perfil do usuário autenticado
+router.get('/me', (req, res) => {
+  return res.status(405).json({ message: 'Use /profile com JWT' });
 });
 
 export default router;

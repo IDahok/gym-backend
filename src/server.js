@@ -12,6 +12,11 @@ import plansRoutes from './routes/plans.js';
 import attendanceRoutes from './routes/attendance.js';
 import paymentsRoutes from './routes/payments.js';
 import reportsRoutes from './routes/reports.js';
+import profileRoutes from './routes/profile.js';
+import employeesRoutes from './routes/employees.js';
+import productsRoutes from './routes/products.js';
+import salesRoutes from './routes/sales.js';
+import paymentMethodsRoutes from './routes/payment_methods.js';
 
 // Resolve __dirname em ES Modules
 const __filename = fileURLToPath(import.meta.url);
@@ -35,6 +40,11 @@ app.use('/api/plans', plansRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/payments', paymentsRoutes);
 app.use('/api/reports', reportsRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/employees', employeesRoutes);
+app.use('/api/products', productsRoutes);
+app.use('/api/sales', salesRoutes);
+app.use('/api/payment-methods', paymentMethodsRoutes);
 
 // Healthcheck
 app.get('/api/health', (req, res) => {

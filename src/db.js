@@ -29,6 +29,8 @@ export function ensureDatabase() {
         name TEXT NOT NULL,
         email TEXT UNIQUE NOT NULL,
         password_hash TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'colaborador', -- admin ou colaborador
+        avatar_url TEXT,
         created_at TEXT NOT NULL
       )
     `)
@@ -89,6 +91,71 @@ export function ensureDatabase() {
         due_date TEXT NOT NULL,
         paid_at TEXT,
         created_at TEXT NOT NULL
+      )
+    `)
+    .run();
+
+  // Formas de pagamento
+  database
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS payment_methods (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL, -- Cartão de crédito, Débito, Pix, Dinheiro
+        active INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL
+      )
+    `)
+    .run();
+
+  // Funcionários (usuários visíveis na gestão)
+  database
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS employees (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        role TEXT NOT NULL,
+        phone TEXT,
+        avatar_url TEXT,
+        created_at TEXT NOT NULL
+      )
+    `)
+    .run();
+
+  // Produtos para venda
+  database
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS products (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        price REAL NOT NULL,
+        stock INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL
+      )
+    `)
+    .run();
+
+  // Vendas de produtos
+  database
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS sales (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        total REAL NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    `)
+    .run();
+
+  database
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS sale_items (
+        id TEXT PRIMARY KEY,
+        sale_id TEXT NOT NULL,
+        product_id TEXT NOT NULL,
+        quantity INTEGER NOT NULL,
+        unit_price REAL NOT NULL
       )
     `)
     .run();
